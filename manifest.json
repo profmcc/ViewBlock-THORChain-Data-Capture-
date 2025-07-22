@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "ViewBlock THORChain Data Capture",
+  "version": "1.0.0",
+  "description": "Capture THORChain affiliate transaction data from ViewBlock.io with a floating UI.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "downloads",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://viewblock.io/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ViewBlock THORChain Scraper"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://viewblock.io/thorchain/txs*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["popup.html"],
+      "matches": ["https://viewblock.io/*"]
+    }
+  ]
+} 
